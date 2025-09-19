@@ -1,5 +1,5 @@
 
-# Proyecto WEB2 (Flat + MVC + Pages + Actions)
+# TallerWeb (Flat + MVC + Pages + Actions)
 
 ## 1) Flat (según enunciado del profesor)
 - Carpeta `version_flat/` con `index.html`, `estilos.css`, `conexion.php`, `registro.php`, `listar.php`, `editar.php`, `eliminar.php`, `login.php`, `protegido.php`, `schema.sql`.
