@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WEB2 - CRUD Básico</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header role="banner"><h1>WEB2 - CRUD Básico</h1></header>
+  <nav role="navigation">
+    <a href="index.html" aria-current="page">Inicio</a>
+    <a href="login.php">Login</a>
+    <a href="listar.php">Lista</a>
+  </nav>
+  <main>
+    <section aria-labelledby="form-title">
+      <h2 id="form-title">Registrar usuario</h2>
+      <form method="POST" action="registro.php" aria-label="Formulario de registro">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" required maxlength="100" autocomplete="name">
+        <button type="submit">Registrar</button>
+      </form>
+    </section>
+  </main>
+  <footer role="contentinfo"><small>© Trabajo WEB2</small></footer>
+</body>
+</html>

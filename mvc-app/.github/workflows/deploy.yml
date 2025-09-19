@@ -1,0 +1,28 @@
+name: Deploy PHP to Server
+on: { push: { branches: [ "main" ] } }
+env: { APP_DIR: /var/www/mvc-app, PHP_FPM_SERVICE: php8.2-fpm, WEB_SERVICE: nginx }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: webfactory/ssh-agent@v0.9.0
+        with: { ssh-private-key: ${{ secrets.SERVER_SSH_KEY }} }
+      - name: known_hosts
+        run: mkdir -p ~/.ssh && ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts
+        env: { SERVER_HOST: ${{ secrets.SERVER_HOST }} }
+      - name: Deploy
+        run: |
+          ssh $SERVER_USER@$SERVER_HOST << 'EOF'
+            set -e
+            cd "$APP_DIR"
+            git pull --rebase
+            if [ -n "$PHP_FPM_SERVICE" ]; then sudo systemctl reload "$PHP_FPM_SERVICE" || true; fi
+            if [ -n "$WEB_SERVICE" ]; then sudo systemctl reload "$WEB_SERVICE" || true; fi
+          EOF
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          APP_DIR: ${{ env.APP_DIR }}
+          PHP_FPM_SERVICE: ${{ env.PHP_FPM_SERVICE }}
+          WEB_SERVICE: ${{ env.WEB_SERVICE }}
